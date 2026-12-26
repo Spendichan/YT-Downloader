@@ -38,13 +38,24 @@ The executable includes the app dependencies and FFmpeg. You still need an inter
 
 ## macOS installation
 
-1. Download the ZIP matching your Mac (Apple Silicon or Intel) and extract it.
-2. Double-click `start-macos.command`. It starts the bundled Yonder executable; no Python installation is needed.
-3. If macOS blocks the app because it is not signed/notarized, Control-click `start-macos.command`, select **Open**, and confirm. Keep the Terminal window open while using Yonder.
+Choose the download that matches your Mac:
 
-Downloads go to `~/Downloads/YT Downloads` by default. The folder chooser uses the native macOS dialog, and the saved destination is kept in `~/Library/Application Support/Yonder`.
+- **Apple Silicon:** `Yonder-macOS-Apple-Silicon.zip` for Macs with Apple M-series chips.
+- **Intel:** `Yonder-macOS-Intel.zip` for older Intel-based Macs.
 
-Close the Terminal window or press Ctrl+C to stop the server. The macOS package has not yet been smoke-tested on a Mac; please report platform-specific problems in the repository’s Issues page.
+1. Download the matching ZIP from the [latest GitHub Release](https://github.com/Spendichan/YT-Downloader/releases/latest).
+2. In Finder, open **Downloads** and double-click the ZIP to extract it. Do not launch Yonder from inside the ZIP preview.
+3. Open the extracted `package` folder and double-click `start-macos.command`.
+4. The first time, macOS may ask you to confirm that you want to open a file downloaded from the internet. If it blocks the launcher, Control-click `start-macos.command`, choose **Open**, and confirm **Open** again.
+5. A Terminal window will stay open while Yonder runs. Your browser should open automatically at <http://127.0.0.1:8765>. If it does not, copy that address into Safari or another browser.
+
+No separate Python or FFmpeg installation is required. The ZIP contains the standalone Yonder executable and its bundled dependencies. An internet connection is still required to access YouTube.
+
+Downloads are saved to `~/Downloads/YT Downloads` by default. Use **Choose folder** in Yonder to select another destination. Your setting is saved in `~/Library/Application Support/Yonder`.
+
+To stop Yonder, return to its Terminal window and press **Ctrl+C**. Keep that window open while using the app.
+
+**Compatibility note:** Use the Apple Silicon archive on M-series Macs and the Intel archive on Intel Macs. These builds are not universal binaries. The release workflow completed successfully, but the packages have not yet been confirmed by a hands-on launch test on physical Macs. If macOS still refuses to launch the executable after you approve the launcher, report the exact macOS message in the repository’s [Issues](https://github.com/Spendichan/YT-Downloader/issues).
 
 ## Troubleshooting
 
@@ -52,7 +63,7 @@ Close the Terminal window or press Ctrl+C to stop the server. The macOS package 
 - **Dependency or FFmpeg errors:** Download the matching release archive again. The standalone packages include yt-dlp and FFmpeg; an internet connection is still required to access YouTube.
 - **Port 8765 is already in use:** Close any other Yonder console window and retry.
 - **A video cannot be analyzed or downloaded:** Check that the video is available to you and that yt-dlp is current. YouTube changes can occasionally require a newer yt-dlp release.
-- **macOS will not open `start.command`:** Control-click it and choose **Open**. Extract the ZIP first rather than running the launcher from inside the archive.
+- **macOS blocks the launcher:** Extract the ZIP first, then Control-click `start-macos.command` and choose **Open**. Keep the Terminal window open while Yonder is running.
 
 ## Development
 
