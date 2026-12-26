@@ -20,7 +20,7 @@ Download estimates are approximate and depend on the format information YouTube 
 
 Open the repository’s **Releases** page and download the ZIP for your operating system:
 
-- **Windows:** `Yonder-Windows-v1.0.zip` (ready-to-run executable; Python is not required)
+- **Windows:** `Yonder-Windows.zip` (ready-to-run executable; Python is not required)
 - **macOS Apple Silicon:** `Yonder-macOS-Apple-Silicon.zip` (M1/M2/M3/M4 and newer)
 - **macOS Intel:** `Yonder-macOS-Intel.zip` (Intel Macs)
 
@@ -49,7 +49,7 @@ Close the Terminal window or press Ctrl+C to stop the server. The macOS package 
 ## Troubleshooting
 
 - **Python is not found:** Neither standalone release requires Python on the target computer.
-- **Dependency installation fails:** Check your internet connection, then launch again. The Windows executable includes its dependencies; the macOS launcher installs dependencies into the app’s `.venv`.
+- **Dependency or FFmpeg errors:** Download the matching release archive again. The standalone packages include yt-dlp and FFmpeg; an internet connection is still required to access YouTube.
 - **Port 8765 is already in use:** Close any other Yonder console window and retry.
 - **A video cannot be analyzed or downloaded:** Check that the video is available to you and that yt-dlp is current. YouTube changes can occasionally require a newer yt-dlp release.
 - **macOS will not open `start.command`:** Control-click it and choose **Open**. Extract the ZIP first rather than running the launcher from inside the archive.
