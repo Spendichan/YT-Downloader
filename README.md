@@ -2,7 +2,7 @@
 
 Yonder is a small desktop-friendly YouTube downloader with a local web interface. Paste a video or playlist link, choose a quality and destination, and follow downloads in the queue.
 
-Yonder runs on your computer at `http://127.0.0.1:8765`. Video metadata and downloads are handled by [yt-dlp](https://github.com/yt-dlp/yt-dlp). The Windows executable bundles its dependencies; the macOS launcher installs them the first time. An internet connection is required to access YouTube.
+Yonder runs on your computer at `http://127.0.0.1:8765`. Video metadata and downloads are handled by [yt-dlp](https://github.com/yt-dlp/yt-dlp). The Windows and macOS standalone executables bundle their dependencies, including FFmpeg. Python is not required on either target computer. An internet connection is required to access YouTube.
 
 ## Features
 
@@ -20,8 +20,9 @@ Download estimates are approximate and depend on the format information YouTube 
 
 Open the repository’s **Releases** page and download the ZIP for your operating system:
 
-- **Windows:** `Yonder-Windows-v1.0.zip` (ready-to-run executable; Python is not required)
-- **macOS:** `Yonder-macOS-v1.0.zip`
+- **Windows:** `Yonder-Windows.zip` (ready-to-run executable; Python is not required)
+- **macOS Apple Silicon:** `Yonder-macOS-Apple-Silicon.zip` (M1/M2/M3/M4 and newer)
+- **macOS Intel:** `Yonder-macOS-Intel.zip` (Intel Macs)
 
 Extract the ZIP before launching the app. Each archive contains the app, its launcher, and these instructions.
 
@@ -37,10 +38,9 @@ The executable includes the app dependencies and FFmpeg. You still need an inter
 
 ## macOS installation
 
-1. Install [Python 3.10 or later](https://www.python.org/downloads/macos/) if it is not already available as `python3`.
-2. Download and extract `Yonder-macOS-v1.0.zip`.
-3. Double-click `start.command`. On first launch, it creates a private `.venv` folder beside the app and installs yt-dlp and bundled FFmpeg. Keep an internet connection available.
-4. If Gatekeeper blocks the launcher, Control-click `start.command`, select **Open**, and confirm.
+1. Download the ZIP matching your Mac (Apple Silicon or Intel) and extract it.
+2. Double-click `start-macos.command`. It starts the bundled Yonder executable; no Python installation is needed.
+3. If macOS blocks the app because it is not signed/notarized, Control-click `start-macos.command`, select **Open**, and confirm. Keep the Terminal window open while using Yonder.
 
 Downloads go to `~/Downloads/YT Downloads` by default. The folder chooser uses the native macOS dialog, and the saved destination is kept in `~/Library/Application Support/Yonder`.
 
@@ -48,8 +48,8 @@ Close the Terminal window or press Ctrl+C to stop the server. The macOS package 
 
 ## Troubleshooting
 
-- **Python is not found:** The Windows executable does not need a separate Python install. The macOS launcher needs Python 3.10+ available as `python3`.
-- **Dependency installation fails:** Check your internet connection, then launch again. The Windows executable includes its dependencies; the macOS launcher installs dependencies into the app’s `.venv`.
+- **Python is not found:** Neither standalone release requires Python on the target computer.
+- **Dependency or FFmpeg errors:** Download the matching release archive again. The standalone packages include yt-dlp and FFmpeg; an internet connection is still required to access YouTube.
 - **Port 8765 is already in use:** Close any other Yonder console window and retry.
 - **A video cannot be analyzed or downloaded:** Check that the video is available to you and that yt-dlp is current. YouTube changes can occasionally require a newer yt-dlp release.
 - **macOS will not open `start.command`:** Control-click it and choose **Open**. Extract the ZIP first rather than running the launcher from inside the archive.

@@ -19,7 +19,7 @@ from yt_dlp import YoutubeDL
 from yt_dlp.utils import DownloadError
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 DEFAULT_DOWNLOAD_DIR = Path.home() / "Downloads" / "YT Downloads"
 if os.name == "nt":
     SETTINGS_ROOT = Path(os.environ.get("LOCALAPPDATA", str(Path.home())))
@@ -45,7 +45,7 @@ except ImportError:
     imageio_ffmpeg = None
 
 FFMPEG_PATH = shutil.which("ffmpeg")
-if FFMPEG_PATH is None and imageio_ffmpeg is None and __name__ == "__main__":
+if FFMPEG_PATH is None and imageio_ffmpeg is None and __name__ == "__main__" and not getattr(sys, "frozen", False):
     print("FFmpeg is missing. Installing the bundled FFmpeg dependency...")
     try:
         subprocess.run(

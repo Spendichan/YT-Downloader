@@ -1,0 +1,97 @@
+name: Build standalone releases
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (for example v1.0.0)"
+        required: true
+        default: "v1.0.0"
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build ${{ matrix.label }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            label: Windows
+            archive: Yonder-Windows
+          - os: macos-15
+            label: macOS-Apple-Silicon
+            archive: Yonder-macOS-Apple-Silicon
+          - os: macos-15-intel
+            label: macOS-Intel
+            archive: Yonder-macOS-Intel
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller
+
+      - name: Build Windows executable
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          pyinstaller --noconfirm --clean --onefile --name Yonder --collect-all yt_dlp --collect-all imageio_ffmpeg --add-data "index.html;." --add-data "styles.css;." --add-data "app.js;." server.py
+          New-Item -ItemType Directory -Force package | Out-Null
+          Copy-Item dist/Yonder.exe package/
+          Copy-Item README.md package/
+          Copy-Item THIRD_PARTY_NOTICES.md package/
+          Compress-Archive -Path package/* -DestinationPath "${{ matrix.archive }}.zip"
+
+      - name: Build macOS executable
+        if: runner.os == 'macOS'
+        run: |
+          pyinstaller --noconfirm --clean --onefile --name Yonder --collect-all yt_dlp --collect-all imageio_ffmpeg --add-data "index.html:." --add-data "styles.css:." --add-data "app.js:." server.py
+          mkdir -p package
+          cp dist/Yonder package/Yonder
+          cp README.md THIRD_PARTY_NOTICES.md package/
+          cp start-macos.command package/
+          chmod +x package/Yonder package/start-macos.command
+          ditto -c -k --sequesterRsrc --keepParent package "${{ matrix.archive }}.zip"
+
+      - name: Upload build archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.archive }}
+          path: ${{ matrix.archive }}.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish GitHub release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all build archives
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          pattern: Yonder-*
+          merge-multiple: true
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          name: Yonder ${{ github.event.inputs.tag || github.ref_name }}
+          generate_release_notes: true
+          files: release-assets/*.zip
